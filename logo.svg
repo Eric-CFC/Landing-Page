@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Background -->
+  <rect width="48" height="48" rx="10" fill="#0f2342"/>
+
+  <!-- Left support column -->
+  <rect x="9" y="22" width="4" height="17" rx="2" fill="#f59e0b"/>
+  <!-- Right support column -->
+  <rect x="35" y="22" width="4" height="17" rx="2" fill="#f59e0b"/>
+
+  <!-- Left column base foot -->
+  <rect x="7" y="37" width="8" height="3" rx="1.5" fill="#f59e0b"/>
+  <!-- Right column base foot -->
+  <rect x="33" y="37" width="8" height="3" rx="1.5" fill="#f59e0b"/>
+
+  <!-- Main runway beam -->
+  <rect x="7" y="15" width="34" height="8" rx="3" fill="#f59e0b"/>
+
+  <!-- Trolley (sits on top of beam) -->
+  <rect x="18" y="10" width="12" height="6" rx="2" fill="#fbbf24"/>
+  <!-- Trolley wheel left -->
+  <circle cx="21" cy="15.5" r="2" fill="#0f2342"/>
+  <!-- Trolley wheel right -->
+  <circle cx="27" cy="15.5" r="2" fill="#0f2342"/>
+
+  <!-- Hoist wire -->
+  <rect x="23" y="23" width="2" height="9" rx="1" fill="#fbbf24"/>
+
+  <!-- Hook -->
+  <path d="M25 32 Q25 36 22 37 Q18.5 38 18.5 35" stroke="#f59e0b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modulus Trading Sdn Bhd — Overhead Crane Solutions</title>
+  <meta name="description" content="Modulus Trading Sdn Bhd supplies, installs, and maintains prefab overhead cranes in Malaysia. Request a free quote for EOT cranes, gantry cranes, and DOSH certification." />
+  <meta property="og:title" content="Modulus Trading Sdn Bhd — Overhead Crane Solutions" />
+  <meta property="og:description" content="Trusted overhead crane trading, installation & maintenance in Malaysia. 8+ years experience, 150+ projects completed." />
+  <meta property="og:type" content="website" />
+
+  <!-- Cabinet Grotesk + Outfit via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & TOKENS ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --font: 'Outfit', system-ui, sans-serif;
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --zinc-50: #fafafa;
+      --zinc-100: #f4f4f5;
+      --zinc-200: #e4e4e7;
+      --zinc-400: #a1a1aa;
+      --zinc-600: #52525b;
+      --zinc-800: #27272a;
+      --zinc-900: #18181b;
+      --accent: #1d6ef5;
+      --accent-light: #e8f0fe;
+      --accent-dark: #1455c8;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 32px;
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--zinc-800);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(248, 249, 250, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--zinc-200);
+      transition: background 0.3s var(--ease-out);
+    }
+    .nav.scrolled { background: rgba(255,255,255,0.95); }
+
+    .nav__logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav__logo-mark {
+      width: 34px; height: 34px;
+      background: var(--zinc-900);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav__logo-mark svg { width: 20px; height: 20px; }
+    .logo-wordmark { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-name { font-size: 13px; font-weight: 700; color: var(--zinc-900); letter-spacing: -0.02em; }
+    .logo-sub { font-size: 10px; font-weight: 400; color: var(--zinc-400); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav__links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--zinc-600);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav__links a:hover { color: var(--zinc-900); }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      background: var(--zinc-900);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      transition: background 0.2s, transform 0.15s var(--ease-spring);
+    }
+    .btn-nav:hover { background: var(--zinc-800); }
+    .btn-nav:active { transform: scale(0.97); }
+
+    .nav__burger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav__burger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--zinc-800);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 64px;
+      overflow: hidden;
+    }
+    .hero__left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(3rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem) clamp(3rem, 8vw, 7rem) clamp(1.5rem, 5vw, 5rem);
+    }
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.7s var(--ease-out) 0.1s forwards;
+    }
+    .hero__eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .hero__title {
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      color: var(--zinc-900);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s var(--ease-out) 0.25s forwards;
+    }
+    .hero__title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero__sub {
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      font-weight: 400;
+      color: var(--zinc-600);
+      line-height: 1.7;
+      max-width: 48ch;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.8s var(--ease-out) 0.4s forwards;
+    }
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.8s var(--ease-out) 0.55s forwards;
+    }
+
+    /* Magnetic CTA button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: var(--font);
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      position: relative;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.15s var(--ease-spring);
+      will-change: transform;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      box-shadow: 0 8px 24px rgba(29, 110, 245, 0.3);
+    }
+    .btn-primary:active { transform: translateY(1px) scale(0.98); }
+    .btn-primary svg { width: 16px; height: 16px; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 24px;
+      background: transparent;
+      color: var(--zinc-700);
+      font-size: 15px;
+      font-weight: 500;
+      font-family: var(--font);
+      border: 1.5px solid var(--zinc-200);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--zinc-400); background: var(--zinc-100); }
+
+    /* Stats strip */
+    .hero__stats {
+      display: flex;
+      gap: 2.5rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.8s var(--ease-out) 0.7s forwards;
+    }
+    .stat__num {
+      display: block;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--zinc-900);
+      line-height: 1;
+    }
+    .stat__label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--zinc-400);
+      margin-top: 4px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    /* Hero right: visual panel */
+    .hero__right {
+      background: var(--zinc-900);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 3rem;
+      opacity: 0;
+      animation: fadeIn 1s var(--ease-out) 0.2s forwards;
+    }
+    .hero__right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 30%, rgba(29,110,245,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(29,110,245,0.08) 0%, transparent 70%);
+    }
+    /* Geometric crane grid lines */
+    .hero__grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    /* Big structural number */
+    .hero__bg-num {
+      position: absolute;
+      top: -0.1em;
+      right: -0.05em;
+      font-size: clamp(14rem, 22vw, 22rem);
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+    /* Floating stat card in hero right */
+    .hero__card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 2rem;
+      backdrop-filter: blur(8px);
+      animation: float 4s ease-in-out infinite;
+    }
+    .hero__card-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 0.75rem;
+    }
+    .hero__card-services {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .hero__card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .hero__card-name { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.85); }
+    .hero__card-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+    }
+    .badge--active { background: rgba(29,110,245,0.25); color: #6baaff; }
+    .badge--cert { background: rgba(34,197,94,0.2); color: #4ade80; }
+    .badge--sched { background: rgba(251,191,36,0.2); color: #fbbf24; }
+    .badge--avail { background: rgba(148,163,184,0.15); color: rgba(255,255,255,0.5); }
+
+    /* ─── SECTION BASE ─── */
+    .section {
+      padding: clamp(5rem, 10vw, 8rem) clamp(1.5rem, 5vw, 5rem);
+    }
+    .section--alt { background: var(--surface); }
+
+    .section__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section__eyebrow::before {
+      content: '';
+      display: block;
+      width: 20px; height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .section__title {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--zinc-900);
+      margin-bottom: 1rem;
+    }
+    .section__sub {
+      font-size: 1.0625rem;
+      color: var(--zinc-600);
+      line-height: 1.7;
+      max-width: 52ch;
+      margin-bottom: 0;
+    }
+
+    /* ─── SERVICES ─── */
+    .services__layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      align-items: start;
+      max-width: 1200px;
+    }
+    .services__header { position: sticky; top: 6rem; }
+
+    .services__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--zinc-200);
+      border: 1px solid var(--zinc-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .service-card {
+      background: var(--surface);
+      padding: 2.25rem 2rem;
+      transition: background 0.25s;
+    }
+    .service-card:hover { background: var(--zinc-50); }
+    .service-card__icon {
+      width: 44px; height: 44px;
+      background: var(--accent-light);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+      color: var(--accent);
+    }
+    .service-card__icon svg { width: 24px; height: 24px; }
+    .service-card h3 {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--zinc-900);
+      margin-bottom: 0.625rem;
+    }
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--zinc-600);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+    .service-card__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .service-card__list li {
+      font-size: 0.8125rem;
+      color: var(--zinc-600);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .service-card__list li::before {
+      content: '';
+      display: block;
+      width: 5px; height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── WHY US ─── */
+    .why-us__layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      max-width: 1200px;
+    }
+    .why-us__header { position: sticky; top: 6rem; }
+    .why-grid {
+      display: flex;
+      flex-direction: column;
+    }
+    .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--zinc-200);
+      opacity: 0;
+      transform: translateX(20px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
+    .why-item.visible { opacity: 1; transform: none; }
+    .why-item:last-child { border-bottom: none; }
+    .why-item__icon {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+      background: var(--accent-light);
+    }
+    .why-item__icon svg { width: 20px; height: 20px; }
+    .why-item h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--zinc-900);
+      margin-bottom: 0.375rem;
+    }
+    .why-item p {
+      font-size: 0.9rem;
+      color: var(--zinc-600);
+      line-height: 1.65;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact__layout {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 4rem;
+      align-items: start;
+      max-width: 1100px;
+    }
+
+    .form-section__header { margin-bottom: 2.5rem; }
+
+    .form__group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      margin-bottom: 1.25rem;
+    }
+    .form__group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--zinc-700);
+      letter-spacing: -0.01em;
+    }
+    .form__group input,
+    .form__group select,
+    .form__group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--zinc-200);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: var(--font);
+      color: var(--zinc-800);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form__group input::placeholder,
+    .form__group textarea::placeholder { color: var(--zinc-400); }
+    .form__group input:focus,
+    .form__group select:focus,
+    .form__group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29,110,245,0.1);
+    }
+    .form__group input.error,
+    .form__group textarea.error { border-color: #e24b4a; }
+    .form__error {
+      font-size: 12px;
+      color: #e24b4a;
+      display: none;
+    }
+    .form__error.visible { display: block; }
+    .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form__note {
+      font-size: 12px;
+      color: var(--zinc-400);
+      margin-top: 0.75rem;
+    }
+    .form__success {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 1rem 1.25rem;
+      background: rgba(34,197,94,0.08);
+      border: 1px solid rgba(34,197,94,0.25);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      color: #166534;
+      margin-top: 1rem;
+    }
+    .form__success.visible { display: flex; }
+    .form__success svg { width: 20px; height: 20px; flex-shrink: 0; color: #16a34a; }
+
+    /* Contact aside */
+    .contact__info {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .contact__info h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--zinc-900);
+      margin-bottom: 1.5rem;
+    }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--zinc-200);
+    }
+    .info-item:last-child { border-bottom: none; }
+    .info-item__icon {
+      width: 36px; height: 36px;
+      background: var(--zinc-100);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--zinc-600);
+    }
+    .info-item__icon svg { width: 16px; height: 16px; }
+    .info-item strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--zinc-400);
+      margin-bottom: 0.25rem;
+    }
+    .info-item p, .info-item a {
+      font-size: 14px;
+      color: var(--zinc-700);
+      line-height: 1.5;
+      text-decoration: none;
+    }
+    .info-item a:hover { color: var(--accent); }
+
+    /* Map */
+    .map__wrapper {
+      margin-top: 3rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--zinc-200);
+      max-width: 1100px;
+    }
+    .map__wrapper iframe { display: block; }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: var(--zinc-900);
+      color: rgba(255,255,255,0.5);
+      padding: 3rem clamp(1.5rem, 5vw, 5rem) 0;
+    }
+    .footer__inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer__brand .nav__logo-mark { background: rgba(255,255,255,0.1); }
+    .footer__brand .logo-name { color: rgba(255,255,255,0.9); }
+    .footer__brand .logo-sub { color: rgba(255,255,255,0.3); }
+    .footer__brand p { font-size: 13px; line-height: 1.65; margin-top: 1rem; }
+    .footer__col strong {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1rem;
+    }
+    .footer__col a {
+      display: block;
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      margin-bottom: 0.5rem;
+      transition: color 0.2s;
+    }
+    .footer__col a:hover { color: rgba(255,255,255,0.85); }
+    .footer__bottom {
+      padding: 1.25rem 0;
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ─── WHATSAPP BUTTON ─── */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      z-index: 90;
+      width: 52px; height: 52px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      text-decoration: none;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 28px rgba(37,211,102,0.5);
+    }
+    .whatsapp-btn svg { width: 28px; height: 28px; }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero__right { min-height: 320px; }
+      .services__layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .services__header { position: static; }
+      .why-us__layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .why-us__header { position: static; }
+      .contact__layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer__inner { grid-template-columns: 1fr 1fr; }
+      .form__row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav__links { display: none; }
+      .nav__links.open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        position: fixed;
+        top: 64px; left: 0; right: 0;
+        background: var(--surface);
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--zinc-200);
+        z-index: 99;
+      }
+      .nav__burger { display: flex; }
+      .services__grid { grid-template-columns: 1fr; }
+      .footer__inner { grid-template-columns: 1fr; }
+      .hero__stats { flex-wrap: wrap; gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#" class="nav__logo">
+      <div class="nav__logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+          <path d="M5 19V9l7-7 7 7v10H5z"/>
+          <line x1="5" y1="13" x2="19" y2="13"/>
+        </svg>
+      </div>
+      <div class="logo-wordmark">
+        <span class="logo-name">Modulus Trading</span>
+        <span class="logo-sub">Sdn Bhd</span>
+      </div>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn-nav">Get a Quote</a>
+    </nav>
+    <button class="nav__burger" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__left">
+      <p class="hero__eyebrow">Prefab Overhead Crane Solutions</p>
+      <h1 class="hero__title">Lift Your<br />Operations<br /><em>Higher.</em></h1>
+      <p class="hero__sub">
+        We supply, install, and maintain high-quality overhead cranes
+        for industrial and commercial facilities across Malaysia —
+        on time, on budget, fully certified.
+      </p>
+      <div class="hero__actions">
+        <a href="#contact" class="btn-primary">
+          Request a Quote
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="#services" class="btn-ghost">Our Services</a>
+      </div>
+      <div class="hero__stats">
+        <div>
+          <span class="stat__num" data-target="8" data-suffix="+">8+</span>
+          <span class="stat__label">Years Experience</span>
+        </div>
+        <div>
+          <span class="stat__num" data-target="150" data-suffix="+">150+</span>
+          <span class="stat__label">Projects Completed</span>
+        </div>
+        <div>
+          <span class="stat__num">100%</span>
+          <span class="stat__label">Safety Record</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__right">
+      <div class="hero__grid"></div>
+      <div class="hero__bg-num">M</div>
+      <div class="hero__card">
+        <p class="hero__card-label">Active Project Pipeline</p>
+        <div class="hero__card-services">
+          <div class="hero__card-row">
+            <span class="hero__card-name">EOT Crane — Shah Alam</span>
+            <span class="hero__card-badge badge--active">Active</span>
+          </div>
+          <div class="hero__card-row">
+            <span class="hero__card-name">DOSH Certification — Klang</span>
+            <span class="hero__card-badge badge--cert">Certified</span>
+          </div>
+          <div class="hero__card-row">
+            <span class="hero__card-name">Maintenance Contract — PJ</span>
+            <span class="hero__card-badge badge--sched">Scheduled</span>
+          </div>
+          <div class="hero__card-row">
+            <span class="hero__card-name">Gantry Supply — Johor</span>
+            <span class="hero__card-badge badge--avail">Quoting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="services__layout">
+      <div class="services__header reveal">
+        <p class="section__eyebrow">What We Do</p>
+        <h2 class="section__title">Complete Crane Solutions</h2>
+        <p class="section__sub">From procurement to installation to long-term service, we handle every stage of your crane lifecycle with one accountable team.</p>
+      </div>
+      <div class="services__grid reveal">
+        <div class="service-card">
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="36" width="40" height="5" rx="2" fill="currentColor" opacity=".2"/><rect x="10" y="20" width="4" height="16" rx="1" fill="currentColor"/><rect x="6" y="18" width="12" height="3" rx="1" fill="currentColor"/><line x1="12" y1="4" x2="12" y2="18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="4" x2="36" y2="4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="36" y1="4" x2="36" y2="24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="28" r="4" stroke="currentColor" stroke-width="3"/></svg>
+          </div>
+          <h3>Crane Supply &amp; Trading</h3>
+          <p>We source and supply a wide range of prefabricated overhead cranes at competitive prices direct from manufacturers.</p>
+          <ul class="service-card__list">
+            <li>Single &amp; double girder EOT cranes</li>
+            <li>Gantry &amp; semi-gantry cranes</li>
+            <li>Jib &amp; wall-mounted cranes</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M8 40V24L24 8l16 16v16H8z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="28" width="12" height="12" rx="1" stroke="currentColor" stroke-width="3"/></svg>
+          </div>
+          <h3>Installation &amp; Commissioning</h3>
+          <p>Certified engineers handle the full process — structural assessment, runway erection, load testing, and final commissioning.</p>
+          <ul class="service-card__list">
+            <li>Site assessment &amp; planning</li>
+            <li>Structural steel runway installation</li>
+            <li>Load testing &amp; commissioning</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="currentColor" opacity=".2" stroke="currentColor" stroke-width="2"/><path d="M24 8v4M24 36v4M8 24h4M36 24h4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Maintenance &amp; Servicing</h3>
+          <p>Keep cranes operating safely with scheduled preventive maintenance and rapid-response repair services.</p>
+          <ul class="service-card__list">
+            <li>Preventive maintenance contracts</li>
+            <li>Breakdown &amp; emergency repair</li>
+            <li>Spare parts supply</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="currentColor" stroke-width="3"/><path d="M14 22h20M14 28h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="28" r="5" fill="currentColor" opacity=".15" stroke="currentColor" stroke-width="2"/><path d="M33 28l1.5 1.5L37 26" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>DOSH Inspection &amp; Certification</h3>
+          <p>We assist clients in obtaining and maintaining full DOSH compliance — documentation, inspections, and annual load test certification.</p>
+          <ul class="service-card__list">
+            <li>DOSH inspection facilitation</li>
+            <li>Compliance documentation</li>
+            <li>Annual load test certification</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section section--alt" id="why-us">
+    <div class="why-us__layout">
+      <div class="why-us__header reveal">
+        <p class="section__eyebrow">Why Choose Us</p>
+        <h2 class="section__title">Built on Trust &amp; Expertise</h2>
+        <p class="section__sub">Engineering precision combined with practical field experience — crane solutions that are safe, reliable, and built to last.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-item__icon">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 3l2.8 8.6H28l-7.4 5.4 2.8 8.6L16 20.2 8.6 25.6l2.8-8.6L4 11.6h9.2L16 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h4>Certified Engineers</h4>
+            <p>Our team holds professional engineering certifications and years of hands-on experience in heavy lifting systems.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item__icon">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 4L6 8v10c0 5.5 4.3 10.6 10 12 5.7-1.4 10-6.5 10-12V8L16 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 16l3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h4>Safety First</h4>
+            <p>We strictly adhere to DOSH and OSHA standards on every project, with a perfect safety track record since day one.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item__icon">
+            <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/><path d="M16 9v7l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h4>On-Time Delivery</h4>
+            <p>We know downtime costs money. Our project timelines are realistic, communicated clearly, and consistently met.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item__icon">
+            <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M10 8V6a6 6 0 0112 0v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="17" r="3" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <div>
+            <h4>End-to-End Service</h4>
+            <p>From initial consultation and equipment sourcing through installation, testing, and ongoing maintenance — one team, full accountability.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item__icon">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M4 20l8-8 6 6 10-12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h4>Competitive Pricing</h4>
+            <p>Direct manufacturer relationships allow us to offer high-quality crane systems at prices that make sense for your budget.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item__icon">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M6 26V14l10-10 10 10v12H6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="12" y="18" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <div>
+            <h4>Local Expertise</h4>
+            <p>Based in Malaysia with deep knowledge of local regulations, site conditions, and industry requirements across all sectors.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="contact__layout">
+      <div>
+        <div class="form-section__header reveal">
+          <p class="section__eyebrow">Get In Touch</p>
+          <h2 class="section__title">Request a Free Quote</h2>
+          <p class="section__sub">Tell us about your project and we'll get back to you within one business day with a tailored proposal.</p>
+        </div>
+        <form id="quoteForm" novalidate>
+          <div class="form__row">
+            <div class="form__group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Ahmad bin Ali" required />
+              <span class="form__error" id="nameErr">Please enter your name.</span>
+            </div>
+            <div class="form__group">
+              <label for="company">Company Name</label>
+              <input type="text" id="company" name="company" placeholder="Your Company Sdn Bhd" />
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="form__group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@company.com" required />
+              <span class="form__error" id="emailErr">Please enter a valid email.</span>
+            </div>
+            <div class="form__group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+60 12-345 6789" required />
+              <span class="form__error" id="phoneErr">Please enter your phone number.</span>
+            </div>
+          </div>
+          <div class="form__group">
+            <label for="service">Service Required</label>
+            <select id="service" name="service">
+              <option value="">Select a service...</option>
+              <option value="supply">Crane Supply &amp; Trading</option>
+              <option value="install">Installation &amp; Commissioning</option>
+              <option value="maintenance">Maintenance &amp; Servicing</option>
+              <option value="dosh">DOSH Inspection &amp; Certification</option>
+              <option value="other">Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="form__group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="5" placeholder="Describe your project — crane capacity, span, lift height, facility type, timeline, etc." required></textarea>
+            <span class="form__error" id="msgErr">Please describe your project.</span>
+          </div>
+          <button type="submit" class="btn-primary" id="submitBtn" style="width:100%;justify-content:center;padding:14px;">
+            Send My Enquiry
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </button>
+          <p class="form__note">We respect your privacy. Your information will never be shared with third parties.</p>
+          <div class="form__success" id="formSuccess">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Thank you! We'll be in touch within one business day.
+          </div>
+        </form>
+      </div>
+
+      <aside class="contact__info reveal">
+        <h3>Contact Information</h3>
+        <div class="info-item">
+          <div class="info-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          </div>
+          <div>
+            <strong>Address</strong>
+            <p>15, Jalan 2/108C, Perindustrian Taman Sungai Besi<br />57100 Kuala Lumpur, Malaysia</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          </div>
+          <div>
+            <strong>Phone</strong>
+            <a href="tel:+60129362668">+60 12-936 2668</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:billscom@gmail.com">billscom@gmail.com</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <strong>Business Hours</strong>
+            <p>Mon – Fri: 8:00 AM – 5:30 PM<br />Sat: 8:00 AM – 1:00 PM</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="map__wrapper reveal">
+      <iframe
+        src="https://maps.google.com/maps?q=15+Jalan+2%2F108C+Perindustrian+Taman+Sungai+Besi+57100+Kuala+Lumpur+Malaysia&output=embed"
+        width="100%" height="360"
+        style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Modulus Trading Sdn Bhd location">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="nav__logo">
+          <div class="nav__logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+              <path d="M5 19V9l7-7 7 7v10H5z"/>
+              <line x1="5" y1="13" x2="19" y2="13"/>
+            </svg>
+          </div>
+          <div class="logo-wordmark">
+            <span class="logo-name">Modulus Trading</span>
+            <span class="logo-sub">Sdn Bhd</span>
+          </div>
+        </a>
+        <p>Your trusted partner for overhead crane supply, installation, and maintenance in Malaysia.</p>
+      </div>
+      <div class="footer__col">
+        <strong>Quick Links</strong>
+        <a href="#services">Services</a>
+        <a href="#why-us">Why Choose Us</a>
+        <a href="#contact">Get a Quote</a>
+      </div>
+      <div class="footer__col">
+        <strong>Services</strong>
+        <a href="#services">Crane Trading</a>
+        <a href="#services">Installation</a>
+        <a href="#services">Maintenance</a>
+        <a href="#services">DOSH Certification</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 Modulus Trading Sdn Bhd. All rights reserved. | Company No. 1164199-K</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/60129362668?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20your%20crane%20services."
+     class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 2C8.27 2 2 8.27 2 16c0 2.44.65 4.73 1.79 6.72L2 30l7.47-1.76A13.93 13.93 0 0016 30c7.73 0 14-6.27 14-14S23.73 2 16 2z" fill="#fff"/>
+      <path d="M22.5 19.36c-.31-.16-1.83-.9-2.11-1-.28-.1-.49-.16-.69.16-.2.31-.78.99-.95 1.19-.18.2-.35.22-.65.07-.31-.16-1.3-.48-2.47-1.53-.91-.81-1.53-1.82-1.71-2.13-.18-.31-.02-.47.13-.63.14-.14.31-.36.47-.54.15-.18.2-.31.31-.52.1-.2.05-.38-.02-.54-.07-.16-.69-1.66-.95-2.27-.25-.6-.5-.51-.69-.52h-.59c-.2 0-.52.07-.79.38-.27.31-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.29.18-1.42-.07-.13-.27-.2-.57-.36z" fill="#25d366"/>
+    </svg>
+  </a>
+
+  <script>
+    // ── Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // ── Mobile burger
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // ── Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal, .why-item');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.dataset.delay || 0;
+          setTimeout(() => entry.target.classList.add('visible'), delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    // Stagger why-items
+    document.querySelectorAll('.why-item').forEach((el, i) => {
+      el.dataset.delay = i * 80;
+      observer.observe(el);
+    });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Stat counter animation
+    function animateCount(el) {
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      if (!target) return;
+      const duration = 1400;
+      const start = performance.now();
+      const update = (now) => {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    }
+
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          statObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-target]').forEach(el => statObserver.observe(el));
+
+    // ── Magnetic button effect (MOTION_INTENSITY 6)
+    document.querySelectorAll('.btn-primary').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.15}px, ${y * 0.2}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+
+    // ── Form validation
+    const form = document.getElementById('quoteForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      const fields = [
+        { id: 'name', errId: 'nameErr', check: v => v.trim().length > 1 },
+        { id: 'email', errId: 'emailErr', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+        { id: 'phone', errId: 'phoneErr', check: v => v.trim().length > 7 },
+        { id: 'message', errId: 'msgErr', check: v => v.trim().length > 10 },
+      ];
+
+      fields.forEach(({ id, errId, check }) => {
+        const input = document.getElementById(id);
+        const err = document.getElementById(errId);
+        const ok = check(input.value);
+        input.classList.toggle('error', !ok);
+        if (err) err.classList.toggle('visible', !ok);
+        if (!ok) valid = false;
+      });
+
+      if (valid) {
+        const btn = document.getElementById('submitBtn');
+        btn.textContent = 'Sending...';
+        btn.disabled = true;
+        setTimeout(() => {
+          form.style.display = 'none';
+          document.getElementById('formSuccess').classList.add('visible');
+        }, 1200);
+      }
+    });
+
+    // Clear error on input
+    ['name','email','phone','message'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        el.classList.remove('error');
+        const err = document.getElementById(id + 'Err');
+        if (err) err.classList.remove('visible');
+      });
+    });
+  </script>
+</body>
+</html>
